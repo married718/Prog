@@ -18,3 +18,17 @@ git diff --staged = индекс − HEAD → показывает добавл�
 
 
 # На оценку 5
+
+### ff-merge vs настоящий merge
+
+feature/uppercase: ветка создана от текущего master, master после этого
+не двигался → master прямой предок ветки → merge сделал Fast-forward:
+новый коммит не создавался, указатель master просто переехал вперёд.
+
+mybranch: пока она развивалась (file1.txt, main в sort.c, отчёт), master
+тоже ушёл вперёд (file2.txt, greeting.txt, uppercase) → ветки разошлись
+от общего предка → ff невозможен → 3-way merge создал отдельный
+merge-коммит с двумя родителями.
+
+Конфликта не было: ветки правили разные файлы — sort.c и README менялись
+только в mybranch, greeting.txt и file2.txt — только в master.
