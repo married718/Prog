@@ -9,3 +9,12 @@ void bubble_sort(int *a, int n) {
 }
 // сортировка пузырьком, O(n^2)
 // обмен элементов местами
+
+#include <stdio.h>
+
+int main(void) {
+    int a[] = {4, 2};
+    bubble_sort(a, 3);
+    return 0;
+}
+
